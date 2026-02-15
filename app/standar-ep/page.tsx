@@ -1,22 +1,12 @@
-import fs from 'fs';
-import path from 'path';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import StandarEpViewer from '@/components/StandarEpViewer';
+import { standarEpFiles } from '@/lib/document-list';
 
-// Server Component
+// Server Component (now lightweight)
 export default function StandarEpPage() {
-    const documentsDir = path.join(process.cwd(), 'public', 'documents', 'standar-ep');
-
-    // Baca file dari direktori
-    let files: string[] = [];
-    try {
-        if (fs.existsSync(documentsDir)) {
-            files = fs.readdirSync(documentsDir).filter(file => file.toLowerCase().endsWith('.pdf'));
-        }
-    } catch (error) {
-        console.error('Error reading documents directory:', error);
-    }
+    // Gunakan list static untuk menghindari pembengkakan serverless function karena pembacaan folder public
+    const files = standarEpFiles;
 
     return (
         <main className="min-h-screen bg-gradient-to-br from-red-50 via-white to-pink-50 relative overflow-hidden flex flex-col">
